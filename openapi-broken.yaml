@@ -51,13 +51,11 @@ paths:
         '400':
           description: คำขออ่านไม่ออก
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/Problem'
         '422':
           $ref: '#/components/responses/InvalidInput'
-
-  /getOrders:
     get:
       operationId: listOrders
       summary: ดูออเดอร์ทั้งหมด
@@ -87,10 +85,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Oder'
+                $ref: '#/components/schemas/Order'
         '404':
           $ref: '#/components/responses/NotFound'
     patch:
+      operationId: updateOrder
       summary: แก้ออเดอร์
       description: แก้จำนวนแก้วหรือระดับความหวาน ทำได้เฉพาะออเดอร์ที่ยังรอคิว (pending)
       tags: [orders]
